@@ -82,3 +82,31 @@ CREATE TABLE Emprestimo_Livros (
     CONSTRAINT fk_el_livro FOREIGN KEY (idLivro) REFERENCES Livros(idLivro),
     CONSTRAINT chk_status_dev CHECK (statusDevolucao IN ('Emprestado', 'Devolvido', 'Atrasado'))
 );
+-- ============================================================================
+-- CENÁRIO DE EVOLUÇÃO — O Balanço da Primeira Quinzena e a Reforma das Fichas
+-- Depois de duas semanas com as portas abertas, a coordenação reuniu a equipe 
+-- no fim do expediente para avaliar o movimento. Eles perceberam dois gargalos 
+-- práticos no balcão: faltava um jeito rápido de travar o empréstimo de quem 
+-- atrasava muito a entrega, os nomes compostos de alguns leitores estavam 
+-- sendo cortados na carteirinha e o bibliotecário precisava anotar se os livros 
+-- voltavam inteiros ou precisando de reparo. Para resolver isso sem perder 
+-- nenhum dado antigo, a estrutura das tabelas foi evoluída em produção.
+-- ============================================================================
+
+-- 1.1. Evolução da tabela Cliente:
+-- Regra de negócio 1: Bloquear empréstimos de leitores com pendências ou atrasos graves.
+ALTER TABLE Cliente
+ADD COLUMN situacaoCarteirinha VARCHAR(20) NOT NULL DEFAULT 'Ativa',
+ADD CONSTRAINT chk_situacao_carteirinha CHECK (situacaoCarteirinha IN ('Ativa', 'Bloqueada', 'Suspensa'));
+
+-- Regra de negócio 2: Ampliar o campo de nome completo de 125 para 180 caracteres
+-- para evitar cortes em nomes compostos extensos durante o cadastro no balcão.
+ALTER TABLE Cliente
+MODIFY COLUMN nome VARCHAR(180) NOT NULL;
+
+-- 1.2. Evolução da tabela Livros:
+-- Regra de negócio 3: Rastrear a condição física de cada exemplar após as
+-- devoluções para encaminhar livros desgastados à oficina de restauração.
+ALTER TABLE Livros
+ADD COLUMN estadoConservacao VARCHAR(30) NOT NULL DEFAULT 'Novo',
+ADD CONSTRAINT chk_estado_conservacao CHECK (estadoConservacao IN ('Novo', 'Bom', 'Desgastado', 'Em Restauração'));
