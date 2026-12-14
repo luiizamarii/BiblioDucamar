@@ -2,16 +2,18 @@
 -- PROJETO: Sistema de Gestão de Biblioteca Comunitária / Acadêmica
 -- ARQUIVO: script-dml.sql
 -- DESCRIÇÃO: Carga inicial e histórico cronológico de operação do acervo,
--- cadastro de leitores e controle de circulação (empréstimos).
+--            cadastro de leitores, atualizações de rotina e expurgo de dados.
 -- ============================================================================
 
 USE BibliotecaDB;
 
 -- ============================================================================
--- CENÁRIO 1 — Curadoria Inicial e Catalogação de Gêneros Literários
--- Antes da abertura ao público, a equipe de biblioteconomia definiu as 5 
--- seções temáticas principais do salão de leitura para orientar a sinalização 
--- das estantes e a classificação indicativa do acervo.
+-- CENÁRIO 1 — O Planejamento das Estantes Antes da Inauguração
+-- Faltando poucos dias para abrir as portas ao público, a equipe da biblioteca 
+-- se reuniu entre caixas de papelão e estantes vazias para decidir como os 
+-- livros seriam divididos no salão. Eles definiram 5 grandes seções temáticas 
+-- e suas respectivas classificações indicativas para orientar tanto os leitores 
+-- quanto o atendimento no balcão desde o primeiro dia.
 -- ============================================================================
 
 INSERT INTO Genero (idGenero, nomeGenero, descricao, faixaEtaria) VALUES (1, 'Fantasia', 'Obras com elementos mágicos, mundos fictícios, mitologia e criaturas sobrenaturais.', 10);
@@ -21,10 +23,11 @@ INSERT INTO Genero (idGenero, nomeGenero, descricao, faixaEtaria) VALUES (4, 'Su
 INSERT INTO Genero (idGenero, nomeGenero, descricao, faixaEtaria) VALUES (5, 'Mistério', 'Enigmas policiais, crimes ocultos e investigação dedutiva de segredos.', 12);
 
 -- ============================================================================
--- CENÁRIO 2 — Organização das Estantes e Cadastro dos Primeiros Livros
--- Com as prateleiras prontas, o bibliotecário cadastrou no sistema os 5 
--- primeiros livros que chegaram para o acervo, colocou as etiquetas e 
--- separou cada um na sua seção certa para facilitar a vida de quem vem ler.
+-- CENÁRIO 2 — A Chegada das Primeiras Caixas e o Etiquetamento
+-- Com as estantes limpas e sinalizadas, o bibliotecário abriu as primeiras 
+-- remessas do acervo, cadastrou os 5 títulos inaugurais no computador, colou 
+-- as etiquetas na lombada e acomodou cada exemplar na sua seção certa para 
+-- que os visitantes já encontrassem boas opções de leitura na abertura.
 -- ============================================================================
 
 INSERT INTO Livros (idLivro, titulo, autor) VALUES (1, 'Harry Potter e a Pedra Filosofal', 'J.K. Rowling');
@@ -33,18 +36,18 @@ INSERT INTO Livros (idLivro, titulo, autor) VALUES (3, 'A Culpa é das Estrelas'
 INSERT INTO Livros (idLivro, titulo, autor) VALUES (4, 'Percy Jackson e o Ladrão de Raios', 'Rick Riordan');
 INSERT INTO Livros (idLivro, titulo, autor) VALUES (5, 'O Vidigal', 'John Gab');
 
-INSERT INTO Livro_Genero (idLivro, idGenero, generoPrincipal, dataClassificacao) VALUES (1, 1, 'Sim', '2026-02-25'); -- Exemplar 01: Alta procura pelo público infantojuvenil na seção de Fantasia
-INSERT INTO Livro_Genero (idLivro, idGenero, generoPrincipal, dataClassificacao) VALUES (2, 4, 'Sim', '2026-02-25'); -- Exemplar 02: Clássico distópico muito requisitado para leituras críticas e debates
-INSERT INTO Livro_Genero (idLivro, idGenero, generoPrincipal, dataClassificacao) VALUES (3, 2, 'Sim', '2026-02-25'); -- Exemplar 03: Romance contemporâneo selecionado para o clube de leitura jovem
-INSERT INTO Livro_Genero (idLivro, idGenero, generoPrincipal, dataClassificacao) VALUES (4, 1, 'Sim', '2026-02-26'); -- Exemplar 04: Obra introdutória de mitologia e aventura para novos leitores
-INSERT INTO Livro_Genero (idLivro, idGenero, generoPrincipal, dataClassificacao) VALUES (5, 4, 'Sim', '2026-02-26'); -- Exemplar 05: Ficção nacional de tensão urbana voltada ao público jovem-adulto
+INSERT INTO Livro_Genero (idLivro, idGenero, generoPrincipal, dataClassificacao) VALUES (1, 1, 'Sim', '2026-02-25'); -- Foi direto para a estante de Fantasia; um dos mais procurados pelos jovens
+INSERT INTO Livro_Genero (idLivro, idGenero, generoPrincipal, dataClassificacao) VALUES (2, 4, 'Sim', '2026-02-25'); -- Ficou na parte de Suspense; o pessoal sempre pega para trabalhos da escola e faculdade
+INSERT INTO Livro_Genero (idLivro, idGenero, generoPrincipal, dataClassificacao) VALUES (3, 2, 'Sim', '2026-02-25'); -- Entrou na seção de Romance; ótimo para quem busca uma leitura mais leve e emocionante
+INSERT INTO Livro_Genero (idLivro, idGenero, generoPrincipal, dataClassificacao) VALUES (4, 1, 'Sim', '2026-02-26'); -- Também na estante de Fantasia; ideal para incentivar quem está começando a pegar gosto pela leitura
+INSERT INTO Livro_Genero (idLivro, idGenero, generoPrincipal, dataClassificacao) VALUES (5, 4, 'Sim', '2026-02-26'); -- Guardado na seção de Suspense; história nacional que chama atenção de quem gosta de drama urbano
 
 -- ============================================================================
--- CENÁRIO 3 — Semana de Inauguração e Carteirinha dos Primeiros Leitores
--- Entre 27 e 28 de fevereiro de 2026, a biblioteca promoveu um mutirão de 
--- inscrição gratuita para emissão da carteirinha de leitor. Abaixo estão os 
--- perfis dos 10 primeiros usuários habilitados a retirar livros do acervo,
--- juntamente com seus contatos para avisos de vencimento e reserva.
+-- CENÁRIO 3 — O Mutirão da Semana de Inauguração e as Primeiras Carteirinhas
+-- Nos dias 27 e 28 de fevereiro, a biblioteca promoveu um evento aberto ao 
+-- bairro com café e roda de conversa para incentivar a leitura. Dez moradores 
+-- e estudantes aproveitaram o mutirão para fazer a inscrição gratuita, tirar 
+-- a carteirinha e deixar um telefone de contato para avisos de prazo e reserva.
 -- ============================================================================
 
 INSERT INTO Cliente (idCliente, cpf, nome, dataCadastro) VALUES (1, '11122233301', 'Carlos Eduardo Silva', '2026-02-27'); -- Professor da rede local; cadastrou-se para usar o espaço de estudo silencioso
@@ -70,10 +73,12 @@ INSERT INTO Cliente_Telefone (idTelefone, idCliente, numeroCelular, tipoContato)
 INSERT INTO Cliente_Telefone (idTelefone, idCliente, numeroCelular, tipoContato) VALUES (10, 10, '81990001110', 'Pessoal'); -- Contato principal da leitora
 
 -- ============================================================================
--- CENÁRIO 4 — Circulação do Acervo: Empréstimos, Prazos e Devoluções
--- Na primeira semana de funcionamento (início de março de 2026), o balcão de
--- atendimento registrou as 5 primeiras retiradas domiciliares (prazo padrão de
--- 7 dias corridos), emitindo protocolo único de empréstimo para cada leitor.
+-- CENÁRIO 4 — A Primeira Semana de Movimento e o Primeiro Atraso
+-- Na primeira semana de março, o balcão começou a girar de verdade com os 5 
+-- primeiros empréstimos domiciliares, todos com prazo padrão de 7 dias. Breno 
+-- e Bruno leram rápido e devolveram tudo certinho; Maria Eduarda e Maria Luiza 
+-- seguiram dentro do prazo, mas Jacinto acabou esquecendo a data de entrega 
+-- de 'Harry Potter', gerando o primeiro alerta de atraso do sistema.
 -- ============================================================================
 
 INSERT INTO Emprestimo (idEmprestimo, comprovante, dataHoraRetirada, idCliente) VALUES (1, 'COMP-2026-001', '2026-03-03 10:15:00', 6); -- Retirada matinal feita por Breno Gabriel
@@ -87,3 +92,74 @@ INSERT INTO Emprestimo_Livros (idEmprestimo, idLivro, dataDevolucaoPrevista, sta
 INSERT INTO Emprestimo_Livros (idEmprestimo, idLivro, dataDevolucaoPrevista, statusDevolucao) VALUES (3, 1, '2026-03-12', 'Atrasado'); -- Jacinto ultrapassou a data prevista com 'Harry Potter'; aguardando notificação de retorno
 INSERT INTO Emprestimo_Livros (idEmprestimo, idLivro, dataDevolucaoPrevista, statusDevolucao) VALUES (4, 4, '2026-03-13', 'Emprestado'); -- Maria Eduarda segue dentro do prazo regular de leitura de 'Percy Jackson'
 INSERT INTO Emprestimo_Livros (idEmprestimo, idLivro, dataDevolucaoPrevista, statusDevolucao) VALUES (5, 5, '2026-03-14', 'Emprestado'); -- Maria Luiza está com o exemplar de 'O Vidigal' em empréstimo ativo
+
+-- ============================================================================
+-- CENÁRIO 5 — A Rotina de Atualizações e Regularizações no Balcão (UPDATES)
+-- Na segunda semana de operação, o balcão virou um verdadeiro escritório de 
+-- ajustes cadastrais. Jacinto apareceu para devolver o livro atrasado e teve 
+-- a carteirinha bloqueada preventivamente; Ana Carolina corrigiu a grafia do 
+-- sobrenome e mudou seu contato para pessoal; Breno atualizou o celular após 
+-- ganhar um chip próprio; Maria Eduarda renovou seu empréstimo por mais uma 
+-- semana e o bibliotecário atualizou o estado físico dos livros já devolvidos.
+-- ============================================================================
+
+-- 1. Tabela Cliente (PK: idCliente = 8): Bloqueio preventivo da carteirinha de Jacinto da Luz devido ao atraso na devolução
+UPDATE Cliente
+SET situacaoCarteirinha = 'Bloqueada'
+WHERE idCliente = 8;
+
+-- 2. Tabela Cliente (PK: idCliente = 4): Correção na grafia do sobrenome cadastral solicitada pela leitora no balcão
+UPDATE Cliente
+SET nome = 'Ana Carolina da Silva Bezerra'
+WHERE idCliente = 4;
+
+-- 3. Tabela Cliente_Telefone (PK: idTelefone = 6): Breno Gabriel adquiriu chip próprio e atualizou o contato de recado para pessoal
+UPDATE Cliente_Telefone
+SET numeroCelular = '81996669988', tipoContato = 'Pessoal'
+WHERE idTelefone = 6;
+
+-- 4. Tabela Cliente_Telefone (PK: idTelefone = 4): Ana Carolina adicionou o celular pessoal para receber alertas de reserva fora do horário comercial
+UPDATE Cliente_Telefone
+SET tipoContato = 'Pessoal'
+WHERE idTelefone = 4;
+
+-- 5. Tabela Livros (PK: idLivro = 2): Após a devolução de '1984', o bibliotecário atualizou seu estado de 'Novo' para 'Bom'
+UPDATE Livros
+SET estadoConservacao = 'Bom'
+WHERE idLivro = 2;
+
+-- 6. Tabela Livros (PK: idLivro = 3): Após a leitura e devolução de 'A Culpa é das Estrelas', o estado físico foi atualizado para 'Bom'
+UPDATE Livros
+SET estadoConservacao = 'Bom'
+WHERE idLivro = 3;
+
+-- 7. Tabela Emprestimo_Livros (PK composta: idEmprestimo = 3, idLivro = 1): Jacinto compareceu ao balcão, devolveu 'Harry Potter' e regularizou a pendência
+UPDATE Emprestimo_Livros
+SET statusDevolucao = 'Devolvido'
+WHERE idEmprestimo = 3 AND idLivro = 1;
+
+-- 8. Tabela Emprestimo_Livros (PK composta: idEmprestimo = 4, idLivro = 4): Maria Eduarda solicitou renovação por mais 7 dias de 'Percy Jackson'
+UPDATE Emprestimo_Livros
+SET dataDevolucaoPrevista = '2026-03-20'
+WHERE idEmprestimo = 4 AND idLivro = 4;
+
+-- ============================================================================
+-- CENÁRIO 6 — A Reorganização das Estantes e Limpeza de Dados Ociosos (DELETES)
+-- Ao fazer o balanço do acervo, a coordenação notou que as placas de 'Horror' 
+-- e 'Mistério' continuavam apontando para prateleiras totalmente vazias, pois 
+-- nenhuma doação desses gêneros havia chegado. Além disso, Carlos Eduardo 
+-- passou na biblioteca avisando que havia desativado seu número antigo. Para 
+-- manter o sistema enxuto e fiel à realidade, esses 3 registros foram removidos.
+-- ============================================================================
+
+-- 1. Exclusão da categoria 'Horror' (idGenero = 3), criada no planejamento inicial, mas sem nenhum exemplar no acervo
+DELETE FROM Genero
+WHERE idGenero = 3;
+
+-- 2. Exclusão da categoria 'Mistério' (idGenero = 5), também sem exemplares catalogados, para reorganização física das estantes
+DELETE FROM Genero
+WHERE idGenero = 5;
+
+-- 3. Exclusão do telefone de recado antigo (idTelefone = 1) de Carlos Eduardo, desativado após validação cadastral
+DELETE FROM Cliente_Telefone
+WHERE idTelefone = 1;
