@@ -16,3 +16,5 @@ sistema para gerenciar entrada e saida dos livros da biblioteca.
 
 
 ## Diagrama Relacional
+
+<img width="364" height="657" alt="image" src="https://github.com/user-attachments/assets/1075c942-176c-48ca-8334-2610584e7d57" />
