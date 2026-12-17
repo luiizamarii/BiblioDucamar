@@ -10,3 +10,9 @@ sistema para gerenciar entrada e saida dos livros da biblioteca.
 - cadastra cliente
 - cadastra livro 
 
+## Diagrama de Entidade e Relacionamento
+
+<img width="923" height="630" alt="image" src="https://github.com/user-attachments/assets/9c7970fc-e6de-4d45-9328-80218b36c4cb" />
+
+
+## Diagrama Relacional
